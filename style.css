@@ -1,0 +1,24 @@
+:root { --ink: #1a1a1a; --muted: #5f5f66; --link: #1a4f8a; --rule: #e0e0e4; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; text-align: left;
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main, footer { max-width: 700px; margin: 0 auto; padding: 24px 20px; overflow-wrap: break-word; }
+footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); }
+h1, h2, h3, h4 { line-height: 1.25; }
+h1 { font-size: 1.75em; margin: .3em 0 .5em; }
+h2 { font-size: 1.35em; margin: 1.8em 0 .5em; }
+h3 { font-size: 1.1em; margin: 1.5em 0 .4em; }
+p { margin: .8em 0; }
+a { color: var(--link); }
+nav { font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+article { margin: 24px 0 32px; }
+figure { margin: 1.2em 0 .4em; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); }
+p:has(> em:only-child) { color: var(--muted); font-size: .85em; margin-top: .3em; }
+.missing { display: block; padding: 28px 16px; border: 1px dashed #a0a0a8; color: var(--muted); font-size: .9em; }
+.date { color: var(--muted); font-size: .9em; margin: 0; }
+ul.issues { list-style: none; padding: 0; margin: 0; }
+ul.issues li { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+ul.issues .date, ul.issues .preview { display: block; }
+ul.issues a { font-weight: 600; }
+ul.issues .preview { color: var(--muted); font-size: .92em; }

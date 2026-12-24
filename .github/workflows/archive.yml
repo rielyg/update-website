@@ -1,0 +1,63 @@
+name: archive
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 */6 * * *"   # every six hours
+  workflow_dispatch:          # "Run workflow" button, to publish right away
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Save new issues from Resend
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: python archive.py sync
+
+      - name: Save images
+        run: python archive.py images
+
+      - name: Commit saved copies
+        run: |
+          git config user.name "newsletter-archive"
+          git config user.email "actions@github.com"
+          git add issues images
+          if git diff --staged --quiet; then
+            echo "nothing new"
+          else
+            git commit -m "archive $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - run: python archive.py build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+      # Last, so the site still publishes. A failed run makes GitHub send an email.
+      - name: Report images that could not be saved
+        run: if [ -f .images-missing ]; then cat .images-missing; exit 1; fi
