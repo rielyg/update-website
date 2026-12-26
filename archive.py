@@ -257,6 +257,9 @@ def page(title, body, up="", desc=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<link rel="icon" href="{up}favicon.ico" sizes="32x32">
+<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="stylesheet" href="{up}style.css">
 <link rel="alternate" type="application/rss+xml" title="{e(CFG['site_title'])}" href="{up}feed.xml">
 </head>
@@ -278,6 +281,8 @@ def build():
     shutil.rmtree(OUT, ignore_errors=True)
     (OUT / "issues").mkdir(parents=True)
     shutil.copy(ROOT / "style.css", OUT)
+    for icon in (ROOT / "icons").iterdir():
+        shutil.copy(icon, OUT)
     shutil.copytree(IMAGES, OUT / "images", ignore=shutil.ignore_patterns("*.json", ".*"))
     index = load_index()
     issues = sorted(load_issues(), key=lambda i: (i["date"], i["sent_at"]), reverse=True)

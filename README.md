@@ -26,6 +26,7 @@ Send the broadcast from Resend as usual. The issue appears within several hours.
 ## Corrections
 
 - Site text is in `config.json`.
+- The browser tab icon is in `icons/`.
 - To correct an archived issue, edit `issues/DATE.html`. Editing it in Resend has no effect on a saved issue.
 - To supply a missing image, add the file to `images/` and enter its file name in `images/index.json` beside the original address.
 - To remove an issue, delete the broadcast in Resend first, then delete both `issues/DATE` files. Otherwise the next run saves it again.
