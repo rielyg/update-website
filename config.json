@@ -1,9 +1,9 @@
 {
   "site_title": "Thoracic Oncology Update",
-  "author": "Gregory J. Riely, MD, PhD",
+  "author": "Gregory J. Riely",
   "base_url": "https://rielyg.github.io/update-website",
   "broadcast_name_prefix": "Thoracic Oncology Update",
-  "intro": "A weekly, lightly edited, LLM-generated update in thoracic oncology from PubMed and social media.",
+  "intro": "A weekly, lightly-edited, LLM-generated update in thoracic oncology from PubMed and social media.",
   "how_made": [
     "Each week an automated search collects new PubMed entries and posts from X and Bluesky. A large language model drafts the summary and links each item to its source. I edit the draft and add comments before it is sent.",
     "Summaries can contain errors. Please check the linked source before relying on any result."
