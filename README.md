@@ -17,7 +17,7 @@ Saved issues and images are never fetched again or overwritten. The published pa
 
 1. Settings, Pages: set Source to "GitHub Actions".
 2. Settings, Secrets and variables, Actions: add the secret `RESEND_API_KEY`. Resend requires "Full access" permission to read broadcasts. Without the key, the saved issues still publish but new ones are not added.
-3. Optional custom address: at the domain registrar add a CNAME record from `archive.thoraciconcologyupdate.com` to `rielyg.github.io`, enter the address under Settings, Pages, and change `base_url` in `config.json`.
+3. Address: `www.thoraciconcologyupdate.com` is set under Settings, Pages. At Namecheap, `www` is a CNAME record to `rielyg.github.io`, and `@` has A records to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153. If the address changes, also change `base_url` in `config.json`. If the site is ever taken down, delete those DNS records.
 
 ## Weekly routine
 
